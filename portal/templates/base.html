@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Rajya Parivahan Sewa (Demo){% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/portal.css') }}">
+</head>
+<body class="font-md">
+  <!-- Permanent slim demonstration prototype banner -->
+  <div class="demo-disclaimer-bar">
+    DEMONSTRATION PROTOTYPE, NOT A GOVERNMENT WEBSITE. All data is fictional.
+  </div>
+
+  <!-- Top Utility Bar -->
+  <div class="utility-bar">
+    <div class="container-legacy utility-flex">
+      <div class="utility-left">
+        <a href="#main-content">Skip to main content</a> |
+        <a href="{{ url_for('information') }}#screen-reader">Screen Reader Access</a>
+      </div>
+      <div class="utility-right">
+        <span>Text Size:</span>
+        <button type="button" class="util-btn" onclick="setTextSize('sm')" title="Decrease text size">A-</button>
+        <button type="button" class="util-btn" onclick="setTextSize('md')" title="Reset text size">A</button>
+        <button type="button" class="util-btn" onclick="setTextSize('lg')" title="Increase text size">A+</button>
+        <button type="button" class="util-btn" onclick="toggleContrast()">High Contrast</button>
+
+        <form action="{{ url_for('set_language') }}" method="post" class="lang-form">
+          <label for="lang-select" style="margin-right:4px;">Language:</label>
+          <select id="lang-select" name="lang" class="lang-select" onchange="this.form.submit()">
+            <option value="en" {% if ui_lang == 'en' %}selected{% endif %}>English</option>
+            <option value="hi" {% if ui_lang == 'hi' %}selected{% endif %}>हिन्दी</option>
+            <option value="or" {% if ui_lang == 'or' %}selected{% endif %}>ଓଡ଼ିଆ</option>
+          </select>
+        </form>
+
+        {% if is_authenticated %}
+          <span style="color:#166534;font-weight:bold;">Signed in: {{ current_citizen_name }} ({{ current_reg_no }})</span>
+          <a href="{{ url_for('dashboard') }}" class="util-btn">Dashboard</a>
+          <a href="{{ url_for('logout') }}" class="util-btn">Logout</a>
+        {% else %}
+          <a href="{{ url_for('login') }}" class="util-btn" style="font-weight:bold;">Login</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="portal-header">
+    <div class="container-legacy header-flex">
+      <a href="{{ url_for('home') }}" class="brand-left">
+        <!-- Generic wheel & road SVG icon (no real government emblem) -->
+        <svg width="56" height="56" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="29" fill="#1a3a6b" stroke="#f28c28" stroke-width="3"/>
+          <circle cx="32" cy="32" r="20" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+          <circle cx="32" cy="32" r="6" fill="#f28c28"/>
+          <line x1="32" y1="12" x2="32" y2="26" stroke="#ffffff" stroke-width="2.5"/>
+          <line x1="32" y1="38" x2="32" y2="52" stroke="#ffffff" stroke-width="2.5"/>
+          <line x1="12" y1="32" x2="26" y2="32" stroke="#ffffff" stroke-width="2.5"/>
+          <line x1="38" y1="32" x2="52" y2="32" stroke="#ffffff" stroke-width="2.5"/>
+          <path d="M14 50 Q32 42 50 50" fill="none" stroke="#f28c28" stroke-width="2.5"/>
+        </svg>
+        <div class="brand-title">
+          <h1>Rajya Parivahan Sewa</h1>
+          <p>Department of Road Transport, State Government (Demo)</p>
+        </div>
+      </a>
+      <div class="ministry-tag">
+        <div class="ministry-main">Ministry of Road &amp; Surface Mobility (Demo)</div>
+        <div class="ministry-sub">e-Transport Citizen Portal | Legacy Web Interface v2.4</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Navigation Bar -->
+  <nav class="main-nav" aria-label="Main Navigation">
+    <div class="container-legacy">
+      <ul class="nav-list">
+        <li class="nav-item">
+          <a href="{{ url_for('home') }}" class="nav-link {% if request.endpoint == 'home' %}active{% endif %}">Home</a>
+        </li>
+        <li class="nav-item">
+          <a href="#" class="nav-link {% if request.endpoint in ['tax_select_vehicle','tax_select_type','tax_review','challan_list','application_status','vehicle_services','licence_services'] %}active{% endif %}">Online Services ▾</a>
+          <ul class="nav-dropdown">
+            <li><a href="{{ url_for('vehicle_services') }}">Vehicle Related Services</a></li>
+            <li><a href="{{ url_for('licence_services') }}">Driving Licence Related Services</a></li>
+            <li><a href="{{ url_for('tax_select_vehicle') }}">Pay Tax/Fees</a></li>
+            <li><a href="{{ url_for('challan_list') }}">Pay Traffic e-Challan</a></li>
+            <li><a href="{{ url_for('application_status') }}">Know Your Application Status</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a href="{{ url_for('information') }}" class="nav-link {% if request.endpoint == 'information' %}active{% endif %}">Information</a>
+        </li>
+        <li class="nav-item">
+          <a href="{{ url_for('contact') }}" class="nav-link {% if request.endpoint == 'contact' %}active{% endif %}">Contact Us</a>
+        </li>
+        <li class="nav-item">
+          <a href="{{ url_for('helpline') }}" class="nav-link {% if request.endpoint == 'helpline' %}active{% endif %}">Helpline</a>
+        </li>
+        {% if is_authenticated %}
+        <li class="nav-item">
+          <a href="{{ url_for('dashboard') }}" class="nav-link {% if request.endpoint == 'dashboard' %}active{% endif %}">Citizen Dashboard</a>
+        </li>
+        {% endif %}
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Scrolling Announcement Marquee -->
+  <div class="marquee-bar">
+    <div class="container-legacy marquee-inner">
+      <span class="marquee-badge">Latest News</span>
+      <marquee behavior="scroll" direction="left" scrollamount="4">
+        Online tax payment now available for all vehicle classes &nbsp;|&nbsp;
+        Server maintenance scheduled on Sunday 2:00 AM - 4:00 AM IST &nbsp;|&nbsp;
+        Please keep your Vehicle Regn No and last 5 digits of Chassis Number ready before login &nbsp;|&nbsp;
+        Do NOT press browser Back or Refresh button during payment processing.
+      </marquee>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main id="main-content" class="container-legacy main-wrapper">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Footer -->
+  <footer class="portal-footer">
+    <div class="container-legacy">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Terms &amp; Policies</h4>
+          <ul>
+            <li><a href="{{ url_for('information') }}#terms">Terms of Use</a></li>
+            <li><a href="{{ url_for('information') }}#privacy">Privacy Policy</a></li>
+            <li><a href="{{ url_for('information') }}#accessibility">Accessibility Statement</a></li>
+            <li><a href="{{ url_for('information') }}#sitemap">Sitemap</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Online Services</h4>
+          <ul>
+            <li><a href="{{ url_for('tax_select_vehicle') }}">Pay Road Tax</a></li>
+            <li><a href="{{ url_for('challan_list') }}">Pay Traffic Challan</a></li>
+            <li><a href="{{ url_for('application_status') }}">Application Status</a></li>
+            <li><a href="{{ url_for('login') }}">Citizen Login</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Helpdesk</h4>
+          <ul>
+            <li><a href="{{ url_for('helpline') }}">Toll Free: 1800-000-0123 (Demo)</a></li>
+            <li><a href="{{ url_for('contact') }}">State Transport Directorate (Demo)</a></li>
+            <li><a href="{{ url_for('information') }}">Citizen Charter</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Portal Info</h4>
+          <p style="margin:0 0 6px 0;">Content owned by Department of Road Transport, State Government (Demo).</p>
+          <div>Visitor Counter: <span class="visitor-counter">{{ visitor_count }}</span></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Last updated: 04-12-2026 | Prototype Build v2.4 (No JSON API)</span>
+        <span>Best viewed in Chrome / Edge 1024x768 resolution</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/portal.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

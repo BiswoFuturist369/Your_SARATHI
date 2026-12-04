@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Pay Road Tax - Select Vehicle - Rajya Parivahan Sewa (Demo){% endblock %}
+
+{% block content %}
+<div class="portal-grid-single">
+  <aside class="sidebar-box">
+    <div class="box-header">Road Tax Flow</div>
+    <ul class="quick-links">
+      <li><a href="{{ url_for('dashboard') }}">Back to Dashboard</a></li>
+      <li><a href="{{ url_for('tax_select_vehicle') }}">1. Select Vehicle</a></li>
+      <li><a href="{{ url_for('challan_list') }}">Switch to e-Challan</a></li>
+    </ul>
+  </aside>
+
+  <section class="content-card">
+    <h2 class="section-bar">Pay Road Tax — Step 1 of 6: Select Registered Vehicle</h2>
+    <div class="content-pad">
+      <div class="step-indicator">
+        Flow: Login → OTP → Dashboard → <strong>[1. Select Vehicle]</strong> → 2. Tax Type → 3. Review Dues → 4. Declaration → 5. CAPTCHA → 6. Bank Gateway → Receipt
+      </div>
+
+      {% if error_msg %}
+        <div class="alert-error">{{ error_msg }}</div>
+      {% endif %}
+
+      <form method="post" action="{{ url_for('tax_select_vehicle') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <input type="hidden" name="flow_step" value="tax_select_vehicle">
+
+        <table class="legacy-form-table">
+          <tr>
+            <td class="field-label">
+              <label for="registration_number">Registration Number</label><span class="req-star">*</span>
+            </td>
+            <td>
+              <select id="registration_number" name="registration_number" required>
+                {% for v in vehicles %}
+                  <option value="{{ v.reg_no }}" {% if v.reg_no == default_reg %}selected{% endif %}>
+                    {{ v.reg_no }} — {{ v.class }} ({{ v.fuel }})
+                  </option>
+                {% endfor %}
+              </select>
+            </td>
+          </tr>
+        </table>
+
+        <button type="submit" class="btn-legacy">Continue to Tax Type &amp; Period</button>
+        <a href="{{ url_for('dashboard') }}" class="btn-secondary">Back to Dashboard</a>
+      </form>
+    </div>
+  </section>
+</div>
+{% endblock %}

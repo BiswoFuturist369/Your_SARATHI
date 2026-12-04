@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+{% block title %}Home - Rajya Parivahan Sewa (Demo){% endblock %}
+
+{% block content %}
+{% if lang_notice %}
+  <div class="alert-warning">{{ lang_notice }}</div>
+{% endif %}
+
+<!-- Hero Banner inspired by reference Parivahan portal -->
+<div class="hero-banner">
+  <img src="{{ url_for('static', filename='images/hero_highway.jpg') }}" alt="Indian multi-lane highway transport network">
+  <div class="hero-overlay">
+    <h2>Unified State Transport &amp; e-Tax Citizen Portal (Demo)</h2>
+    <p>Access Vehicle Registration, Road Tax Payment, Traffic e-Challan Settlement, and Driving Licence Application Tracking through a single state transport window.</p>
+    <div class="hero-actions">
+      <a href="{{ url_for('tax_select_vehicle') }}" class="btn-orange">Pay Road Tax Now</a>
+      <a href="{{ url_for('application_status') }}" class="btn-legacy">Track DL Application</a>
+      <a href="{{ url_for('challan_list') }}" class="btn-legacy">Settle e-Challan</a>
+    </div>
+  </div>
+</div>
+
+<div class="portal-grid" style="margin-top:14px;">
+  <!-- Left Sidebar: Quick Links -->
+  <aside class="sidebar-box">
+    <div class="box-header">Quick Links</div>
+    <ul class="quick-links">
+      <li><a href="{{ url_for('login') }}">Vehicle Owner Login</a></li>
+      <li><a href="{{ url_for('tax_select_vehicle') }}">Pay Quarterly / Annual Road Tax</a></li>
+      <li><a href="{{ url_for('challan_list') }}">Pending Traffic Challans</a></li>
+      <li><a href="{{ url_for('application_status') }}">Know Your Application Status</a></li>
+      <li><a href="{{ url_for('vehicle_services') }}">Vehicle Related Services</a></li>
+      <li><a href="{{ url_for('licence_services') }}">Driving Licence Services</a></li>
+      <li><a href="{{ url_for('helpline') }}">RTO Citizen Helpline</a></li>
+      <li><a href="{{ url_for('contact') }}">Zonal RTO Offices</a></li>
+    </ul>
+  </aside>
+
+  <!-- Center Main Column -->
+  <div>
+    <h2 class="section-bar">Citizen Self-Service Portal</h2>
+
+    <!-- Blue Tile Cards Grid (Section 4 Spec) -->
+    <div class="tile-grid">
+      <a href="{{ url_for('vehicle_services') }}" class="blue-tile">
+        <span class="tile-icon">🚗</span>
+        <span class="tile-label">Vehicle Registration</span>
+      </a>
+      <a href="{{ url_for('licence_services') }}" class="blue-tile">
+        <span class="tile-icon">🪪</span>
+        <span class="tile-label">Driving Licence</span>
+      </a>
+      <a href="{{ url_for('tax_select_vehicle') }}" class="blue-tile">
+        <span class="tile-icon">₹</span>
+        <span class="tile-label">Pay Tax</span>
+      </a>
+      <a href="{{ url_for('application_status') }}" class="blue-tile">
+        <span class="tile-icon">📋</span>
+        <span class="tile-label">Application Status</span>
+      </a>
+      <a href="{{ url_for('challan_list') }}" class="blue-tile">
+        <span class="tile-icon">🚦</span>
+        <span class="tile-label">Pay Challan</span>
+      </a>
+    </div>
+
+    <!-- Reference-video style grouped service sections -->
+    <div class="service-band">
+      <h3 class="section-bar">Driving Licence Related Services</h3>
+      <div class="showcase-grid">
+        <div class="service-showcase-card">
+          <img src="{{ url_for('static', filename='images/service_dl.jpg') }}" alt="Smart card driving licence and form">
+          <div class="service-showcase-body">
+            <div>
+              <h4>Application Status</h4>
+              <p>Verify Learner's Licence, Renewal, Duplicate DL, and Smart Card dispatch status.</p>
+            </div>
+            <a href="{{ url_for('application_status') }}" class="btn-legacy" style="text-align:center;font-size:11px;">Check Status →</a>
+          </div>
+        </div>
+        <div class="service-showcase-card">
+          <img src="{{ url_for('static', filename='images/service_vehicle.jpg') }}" alt="Indian passenger car vehicle registration">
+          <div class="service-showcase-body">
+            <div>
+              <h4>Vehicle Tax &amp; Registration</h4>
+              <p>Pay quarterly, half-yearly, or annual state road &amp; green tax online with e-Receipt.</p>
+            </div>
+            <a href="{{ url_for('tax_select_vehicle') }}" class="btn-legacy" style="text-align:center;font-size:11px;">Pay Road Tax →</a>
+          </div>
+        </div>
+        <div class="service-showcase-card">
+          <img src="{{ url_for('static', filename='images/service_digital.jpg') }}" alt="Mobile traffic challan and vehicle app">
+          <div class="service-showcase-body">
+            <div>
+              <h4>e-Challan Settlement</h4>
+              <p>View pending traffic enforcement notices by registration number and pay securely.</p>
+            </div>
+            <a href="{{ url_for('challan_list') }}" class="btn-legacy" style="text-align:center;font-size:11px;">Pay Challan →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dark band inspired by reference video ("Other Products & Services") -->
+    <div class="service-band-dark">
+      <h3 class="band-title">Other Transport Services &amp; Legacy Notice</h3>
+      <p class="band-sub">Citizens must complete multi-step verification (Vehicle Regn No, Chassis Last 5 digits, Simulated OTP, and Security CAPTCHA) before accessing payment modules.</p>
+      <table class="legacy-table" style="background:#ffffff;color:#111827;margin-bottom:0;">
+        <thead>
+          <tr>
+            <th>Service Module</th>
+            <th>Authentication Required</th>
+            <th>Avg. Manual Steps</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Road Tax Payment (Vahan-Demo)</strong></td>
+            <td>Vehicle Regn + Chassis + OTP + 2x CAPTCHA</td>
+            <td>10 Steps</td>
+            <td><a href="{{ url_for('tax_select_vehicle') }}">Proceed</a></td>
+          </tr>
+          <tr>
+            <td><strong>Traffic e-Challan Payment</strong></td>
+            <td>Vehicle Regn + Chassis + OTP + 2x CAPTCHA</td>
+            <td>8 Steps</td>
+            <td><a href="{{ url_for('challan_list') }}">Proceed</a></td>
+          </tr>
+          <tr>
+            <td><strong>DL / LL Application Status</strong></td>
+            <td>Application Number + Date of Birth</td>
+            <td>2 Steps</td>
+            <td><a href="{{ url_for('application_status') }}">Track Now</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Right Sidebar: Notices & Advisory -->
+  <aside>
+    <div class="notice-box" style="margin-bottom:12px;">
+      <div class="box-header">What's New / Notices</div>
+      <ul class="notice-list">
+        <li>
+          <span class="notice-date">04-12-2026</span><br>
+          Quarterly Road Tax for Q3 2026-27 is now due. Penalty applies after 31-12-2026.
+        </li>
+        <li>
+          <span class="notice-date">01-12-2026</span><br>
+          All traffic e-Challans issued in Oct-Nov 2026 must be settled online via Rajya Parivahan Sewa.
+        </li>
+        <li>
+          <span class="notice-date">25-11-2026</span><br>
+          Do not use browser Back or Refresh buttons on the Bank Payment Gateway screen.
+        </li>
+      </ul>
+    </div>
+
+    <div class="notice-box">
+      <div class="box-header">Citizen Advisory</div>
+      <div style="padding:9px 10px;font-size:12px;">
+        <p style="margin:0 0 8px 0;"><strong>Session Timeout:</strong> Active portal sessions automatically expire after <strong>3 minutes</strong> of inactivity for security.</p>
+        <p style="margin:0;"><strong>Demo Note:</strong> All citizens, vehicles, challans, and receipts on this site are fictional hackathon test data.</p>
+      </div>
+    </div>
+  </aside>
+</div>
+{% endblock %}

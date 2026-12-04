@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: your-sarathi-backend
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: DEMO_CAPTCHA_MODE
+        value: solver
+      - key: MAX_TXN_AMOUNT_INR
+        value: "10000"
+      - key: MAX_SESSION_AMOUNT_INR
+        value: "10000"
+      - key: PORTAL_SESSION_TIMEOUT_SECONDS
+        value: "180"

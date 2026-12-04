@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Pay Road Tax - Select Tax Type - Rajya Parivahan Sewa (Demo){% endblock %}
+
+{% block content %}
+<div class="portal-grid-single">
+  <aside class="sidebar-box">
+    <div class="box-header">Selected Vehicle</div>
+    <div style="padding:10px;font-size:12px;">
+      <p style="margin-top:0;">Vehicle No: <strong>{{ reg_no }}</strong></p>
+      <p style="margin-bottom:0;">Select tax mode and assessment period to compute pending dues.</p>
+    </div>
+  </aside>
+
+  <section class="content-card">
+    <h2 class="section-bar">Pay Road Tax — Step 2 of 6: Select Tax Type &amp; Period</h2>
+    <div class="content-pad">
+      <div class="step-indicator">
+        Flow: ... → 1. Select Vehicle → <strong>[2. Tax Type &amp; Period]</strong> → 3. Review Dues → 4. Declaration → 5. CAPTCHA → 6. Bank Gateway → Receipt
+      </div>
+
+      {% if error_msg %}
+        <div class="alert-error">{{ error_msg }}</div>
+      {% endif %}
+
+      <form method="post" action="{{ url_for('tax_select_type') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <input type="hidden" name="flow_step" value="tax_select_type">
+        <input type="hidden" name="vehicle_no" value="{{ reg_no }}">
+
+        <table class="legacy-form-table">
+          <tr>
+            <td class="field-label">Vehicle No</td>
+            <td><strong>{{ reg_no }}</strong></td>
+          </tr>
+          <tr>
+            <td class="field-label">
+              <label for="tax_mode">Tax Category</label><span class="req-star">*</span>
+            </td>
+            <td>
+              <select id="tax_mode" name="tax_mode" required>
+                <option value="ALL_UNPAID">All Pending Road / Green Tax Dues</option>
+                <option value="QUARTERLY">Quarterly Motor Vehicle Tax</option>
+                <option value="ANNUAL">Annual / Green Tax</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td class="field-label">
+              <label for="tax_period">Assessment Period</label><span class="req-star">*</span>
+            </td>
+            <td>
+              <select id="tax_period" name="tax_period" required>
+                <option value="CURRENT">Current Due Cycle (FY 2026-27)</option>
+                <option value="ARREARS">Including Arrears (if any)</option>
+              </select>
+            </td>
+          </tr>
+        </table>
+
+        <button type="submit" class="btn-legacy">Fetch &amp; Review Dues</button>
+        <a href="{{ url_for('tax_select_vehicle') }}" class="btn-secondary">Change Vehicle</a>
+      </form>
+    </div>
+  </section>
+</div>
+{% endblock %}

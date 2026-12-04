@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block title %}Pay Road Tax - Review Dues - Rajya Parivahan Sewa (Demo){% endblock %}
+
+{% block content %}
+<div class="portal-grid-single">
+  <aside class="sidebar-box">
+    <div class="box-header">Vehicle Summary</div>
+    <div style="padding:10px;font-size:12px;">
+      <p style="margin-top:0;"><strong>Regn No:</strong> {{ veh.reg_no }}</p>
+      <p><strong>Owner:</strong> {{ veh.owner_name }}</p>
+      <p><strong>Class:</strong> {{ veh.class }}</p>
+      <p style="margin-bottom:0;"><strong>Fuel:</strong> {{ veh.fuel }}</p>
+    </div>
+  </aside>
+
+  <section class="content-card">
+    <h2 class="section-bar">Pay Road Tax — Step 3 of 6: Review Computed Dues</h2>
+    <div class="content-pad">
+      <div class="step-indicator">
+        Flow: ... → 2. Tax Type → <strong>[3. Review Dues]</strong> → 4. Declaration → 5. CAPTCHA → 6. Bank Gateway → Receipt
+      </div>
+
+      {% if error_msg %}
+        <div class="alert-error">{{ error_msg }}</div>
+      {% endif %}
+
+      {% if unpaid_dues %}
+      <form method="post" action="{{ url_for('tax_review') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <input type="hidden" name="flow_step" value="tax_review">
+
+        <table class="legacy-table">
+          <thead>
+            <tr>
+              <th>Select</th>
+              <th>Due ID</th>
+              <th>Tax Type</th>
+              <th>Period</th>
+              <th>Due Date</th>
+              <th>Amount (INR)</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for d in unpaid_dues %}
+            <tr>
+              <td><input type="checkbox" name="tax_due_ids" value="{{ d.id }}" checked></td>
+              <td><strong>{{ d.id }}</strong></td>
+              <td>{{ d.tax_type }}</td>
+              <td>{{ d.period }}</td>
+              <td>{{ d.due_date }}</td>
+              <td><strong>Rs. {{ "%.2f"|format(d.amount) }}</strong></td>
+              <td><span class="status-unpaid">{{ d.status }}</span></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+
+        <button type="submit" class="btn-orange">Proceed to Declaration</button>
+        <a href="{{ url_for('dashboard') }}" class="btn-secondary">Cancel</a>
+      </form>
+      {% else %}
+        <div class="alert-info">No unpaid road tax dues found for <strong>{{ veh.reg_no }}</strong>.</div>
+        <a href="{{ url_for('dashboard') }}" class="btn-legacy">Return to Dashboard</a>
+      {% endif %}
+
+      <h3 class="section-bar" style="margin-top:18px;">Full Tax Ledger ({{ veh.reg_no }})</h3>
+      <table class="legacy-table">
+        <thead>
+          <tr>
+            <th>Due ID</th>
+            <th>Tax Type</th>
+            <th>Period</th>
+            <th>Due Date</th>
+            <th>Amount</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for d in all_dues %}
+          <tr>
+            <td>{{ d.id }}</td>
+            <td>{{ d.tax_type }}</td>
+            <td>{{ d.period }}</td>
+            <td>{{ d.due_date }}</td>
+            <td>Rs. {{ "%.2f"|format(d.amount) }}</td>
+            <td>
+              {% if d.status == 'PAID' %}
+                <span class="status-paid">PAID</span>
+              {% else %}
+                <span class="status-unpaid">UNPAID</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Citizen Declaration - Rajya Parivahan Sewa (Demo){% endblock %}
+
+{% block content %}
+<div class="portal-grid-single">
+  <aside class="sidebar-box">
+    <div class="box-header">Payment Summary</div>
+    <div style="padding:10px;font-size:12px;">
+      <p style="margin-top:0;"><strong>Vehicle:</strong> {{ pending.reg_no }}</p>
+      <p><strong>Service:</strong> {{ pending.kind }}</p>
+      <p style="margin-bottom:0;"><strong>Total Payable:</strong> Rs. {{ "%.2f"|format(pending.total_amount) }}</p>
+    </div>
+  </aside>
+
+  <section class="content-card">
+    <h2 class="section-bar">Step 4 of 6: Mandatory Citizen Declaration</h2>
+    <div class="content-pad">
+      <div class="no-back-banner">
+        WARNING: Back button is disabled, do not refresh or close this window during the transaction.
+      </div>
+
+      {% if error_msg %}
+        <div class="alert-error">{{ error_msg }}</div>
+      {% endif %}
+
+      <table class="legacy-table">
+        <thead>
+          <tr>
+            <th>Item ID</th>
+            <th>Particulars</th>
+            <th>Amount (INR)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for it in pending['items'] %}
+          <tr>
+            <td>{{ it.id }}</td>
+            <td>{{ it.desc }}</td>
+            <td>Rs. {{ "%.2f"|format(it.amount) }}</td>
+          </tr>
+          {% endfor %}
+          <tr>
+            <th colspan="2" style="text-align:right;">Total Amount Payable</th>
+            <th>Rs. {{ "%.2f"|format(pending.total_amount) }}</th>
+          </tr>
+        </tbody>
+      </table>
+
+      <form method="post" action="{{ url_for('payment_declaration') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <input type="hidden" name="flow_step" value="payment_declaration">
+
+        <div style="background:#f8fafc;border:1px solid #cbd5e1;padding:12px;margin-bottom:12px;">
+          <label style="cursor:pointer;font-weight:bold;">
+            <input type="checkbox" name="declaration_agree" value="YES" required>
+            <span class="req-star">*</span>
+            I hereby declare that the vehicle registration particulars above are verified and I authorize debit of Rs. {{ "%.2f"|format(pending.total_amount) }} via the State Bank e-Pay Gateway (Demo).
+          </label>
+        </div>
+
+        <button type="submit" class="btn-orange">Accept &amp; Proceed to Payment CAPTCHA</button>
+        <a href="{{ url_for('dashboard') }}" class="btn-secondary">Abort Transaction</a>
+      </form>
+    </div>
+  </section>
+</div>
+{% endblock %}

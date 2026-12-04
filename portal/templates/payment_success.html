@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Payment Successful - Receipt - Rajya Parivahan Sewa (Demo){% endblock %}
+
+{% block content %}
+<div class="content-card">
+  <h2 class="section-bar no-print">Payment Confirmation &amp; Printable e-Receipt</h2>
+  <div class="content-pad">
+    <div class="alert-info no-print">
+      Transaction <strong>{{ receipt.txn_id }}</strong> completed successfully! You can print this page or download the official demo PDF receipt below.
+    </div>
+
+    <div class="no-print" style="margin-bottom:14px;display:flex;gap:10px;flex-wrap:wrap;">
+      <a href="{{ url_for('download_receipt_pdf', txn_id=receipt.txn_id) }}" class="btn-orange">Download receipt (PDF)</a>
+      <button type="button" class="btn-legacy" onclick="window.print()">Print Receipt</button>
+      <a href="{{ url_for('dashboard') }}" class="btn-secondary">Back to Dashboard</a>
+    </div>
+
+    {{ receipt.html | safe }}
+  </div>
+</div>
+{% endblock %}

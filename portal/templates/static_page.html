@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}{{ page_title }} - Rajya Parivahan Sewa (Demo){% endblock %}
+
+{% block content %}
+<div class="portal-grid-single">
+  <aside class="sidebar-box">
+    <div class="box-header">Portal Sections</div>
+    <ul class="quick-links">
+      <li><a href="{{ url_for('home') }}">Home</a></li>
+      <li><a href="{{ url_for('vehicle_services') }}">Vehicle Services</a></li>
+      <li><a href="{{ url_for('licence_services') }}">Driving Licence Services</a></li>
+      <li><a href="{{ url_for('information') }}">Citizen Charter</a></li>
+      <li><a href="{{ url_for('contact') }}">Contact Us</a></li>
+      <li><a href="{{ url_for('helpline') }}">Helpline</a></li>
+    </ul>
+  </aside>
+
+  <section class="content-card">
+    <h2 class="section-bar">{{ page_title }}</h2>
+    <div class="content-pad">
+      {% if page_key == 'vehicle' %}
+        <p>Select a vehicle-related online service below (requires Vehicle Regn No + Chassis last 5 digits + OTP login):</p>
+        <table class="legacy-table">
+          <thead><tr><th>Service</th><th>Description</th><th>Link</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Pay Road / Green Tax</strong></td><td>View pending quarterly or annual motor vehicle tax and download e-Receipt.</td><td><a href="{{ url_for('tax_select_vehicle') }}">Open Service</a></td></tr>
+            <tr><td><strong>Pay Traffic e-Challan</strong></td><td>Inspect pending traffic enforcement challans and settle online.</td><td><a href="{{ url_for('challan_list') }}">Open Service</a></td></tr>
+          </tbody>
+        </table>
+      {% elif page_key == 'licence' %}
+        <p>Driving Licence and Learner's Licence services:</p>
+        <table class="legacy-table">
+          <thead><tr><th>Service</th><th>Description</th><th>Link</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Know Your Application Status</strong></td><td>Track Learner's Licence, Renewal, Duplicate DL, and IDP status using Application Number and DOB.</td><td><a href="{{ url_for('application_status') }}">Check Status</a></td></tr>
+          </tbody>
+        </table>
+      {% elif page_key == 'contact' %}
+        <table class="legacy-table">
+          <tr><th>Directorate</th><td>State Transport Directorate (Demonstration Office), Transport Bhawan, Demo Capital</td></tr>
+          <tr><th>Email (Demo)</th><td>helpdesk-demo@rajyaparivahan.example.invalid</td></tr>
+          <tr><th>Working Hours</th><td>Monday to Saturday, 10:00 AM - 5:00 PM IST</td></tr>
+        </table>
+      {% elif page_key == 'helpline' %}
+        <div class="alert-info">
+          <strong>Citizen Toll-Free Helpline (Demo):</strong> 1800-000-0123 | Available 24x7 for Road Tax and e-Challan queries.
+        </div>
+        <p>For accessible voice-assisted access in English, Hindi, or Odia, citizens can use the Sarathi Citizen Companion App (coming in Phase 6).</p>
+      {% else %}
+        <h3 id="screen-reader">Screen Reader &amp; Accessibility</h3>
+        <p>This demonstration portal supports keyboard skip links, A-/A/A+ text resizing, and High Contrast mode from the top utility bar.</p>
+        <h3 id="terms">Terms, Privacy &amp; Sitemap</h3>
+        <p>DEMONSTRATION PROTOTYPE, NOT A GOVERNMENT WEBSITE. All citizens, vehicle registrations, challans, and payment gateways are 100% fictional test records created for the Sarathi Agent hackathon demo.</p>
+      {% endif %}
+    </div>
+  </section>
+</div>
+{% endblock %}

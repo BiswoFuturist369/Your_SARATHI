@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/", "destination": "/citizen_app/index.html" },
+    { "source": "/styles.css", "destination": "/citizen_app/styles.css" },
+    { "source": "/config.js", "destination": "/citizen_app/config.js" },
+    { "source": "/app.js", "destination": "/citizen_app/app.js" },
+    { "source": "/manifest.json", "destination": "/citizen_app/manifest.json" },
+    { "source": "/icon.svg", "destination": "/citizen_app/icon.svg" },
+    { "source": "/sw.js", "destination": "/citizen_app/sw.js" }
+  ]
+}

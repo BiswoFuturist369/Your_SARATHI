@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Rashtriya e-Pay Bank Gateway (Demo){% endblock %}
+
+{% block content %}
+<div class="bank-gateway-box">
+  <div class="bank-gateway-head">
+    <div>
+      <strong>RASHTRIYA e-PAY BANK PAYMENT GATEWAY (DEMO)</strong>
+      <div style="font-size:11px;opacity:0.9;">Merchant: Rajya Parivahan Sewa | Mode: Sandbox Simulation</div>
+    </div>
+    <div style="font-size:12px;">Gateway Ref: <code>{{ gateway_nonce }}</code></div>
+  </div>
+
+  <div class="no-back-banner">
+    Back button is disabled, do not refresh this page! Refreshing will trigger "Duplicate transaction detected."
+  </div>
+
+  <table class="legacy-table">
+    <tr>
+      <th>Merchant Name</th>
+      <td>Department of Road Transport (Demo)</td>
+      <th>Vehicle Regn No</th>
+      <td><strong>{{ pending.reg_no }}</strong></td>
+    </tr>
+    <tr>
+      <th>Service Type</th>
+      <td>{{ pending.kind }}</td>
+      <th>Total Amount</th>
+      <td><strong style="font-size:15px;color:#0f5132;">Rs. {{ "%.2f"|format(pending.total_amount) }}</strong></td>
+    </tr>
+  </table>
+
+  <form method="post" action="{{ url_for('payment_gateway') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <input type="hidden" name="gateway_nonce" value="{{ gateway_nonce }}">
+    <input type="hidden" name="flow_step" value="bank_gateway_confirm">
+
+    <h3 class="section-bar" style="border-left-color:#0f5132;color:#0f5132;">Select Demo Payment Instrument</h3>
+    <table class="legacy-form-table">
+      <tr>
+        <td class="field-label">Payment Mode <span class="req-star">*</span></td>
+        <td>
+          <label style="display:block;margin-bottom:6px;">
+            <input type="radio" name="payment_mode" value="NETBANKING" checked> State NetBanking (Demo Instant Debit)
+          </label>
+          <label style="display:block;margin-bottom:6px;">
+            <input type="radio" name="payment_mode" value="RUPAY_CARD"> RuPay / Debit Card (Demo Sandbox)
+          </label>
+          <label style="display:block;">
+            <input type="radio" name="payment_mode" value="UPI_DEMO"> BHIM / UPI Handle (Demo Sandbox)
+          </label>
+        </td>
+      </tr>
+    </table>
+
+    <button type="submit" class="btn-legacy" style="background:#0f5132;border-color:#0a3622;">
+      Confirm &amp; Pay Rs. {{ "%.2f"|format(pending.total_amount) }}
+    </button>
+    <a href="{{ url_for('dashboard') }}" class="btn-secondary">Cancel Payment</a>
+  </form>
+</div>
+{% endblock %}

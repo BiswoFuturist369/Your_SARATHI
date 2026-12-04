@@ -1,0 +1,16 @@
+{
+  "name": "Sarathi Sahayak - Citizen Transport Assistant",
+  "short_name": "Sarathi",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f7f5",
+  "theme_color": "#0d7a5f",
+  "description": "Voice-first, multilingual citizen assistant for Rajya Parivahan Sewa.",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

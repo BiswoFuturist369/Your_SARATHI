@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d7a5f">
+  <title>Sarathi Sahayak - Transport Assistant</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-header">
+      <div class="header-row">
+        <div class="brand-wrap">
+          <img src="./icon.svg" alt="Sarathi logo">
+          <div>
+            <h1>Sarathi Sahayak</h1>
+            <p>Voice-First Transport Assistant (Demo)</p>
+          </div>
+        </div>
+        <button id="stopBtn" class="stop-btn hidden" type="button">STOP</button>
+      </div>
+
+      <div class="controls-bar">
+        <select id="citizenSelect" class="select-pill" aria-label="Demo Citizen Switcher"></select>
+        <select id="langSelect" class="select-pill" style="flex: 0 1 120px;" aria-label="Language">
+          <option value="en">English</option>
+          <option value="hi">हिन्दी</option>
+          <option value="or">ଓଡ଼ିଆ</option>
+        </select>
+        <button id="ttsToggleBtn" class="toggle-btn active" type="button">Voice: ON</button>
+      </div>
+    </header>
+
+    <nav class="nav-tabs">
+      <button id="tabChatBtn" class="tab-btn active" type="button">Assistant</button>
+      <button id="tabAuditBtn" class="tab-btn" type="button">What I did for you</button>
+    </nav>
+
+    <!-- Main Assistant Tab -->
+    <section id="tabChatPanel" class="tab-panel active">
+      <div id="citizenBanner" class="citizen-pill">Loading citizen profile...</div>
+
+      <div class="suggestions">
+        <button class="chip-btn" type="button" data-prompt="Pay my road tax for OD02AB1234">Pay Road Tax</button>
+        <button class="chip-btn" type="button" data-prompt="Check my pending challans for OD02AB1234">Check Challans</button>
+        <button class="chip-btn" type="button" data-prompt="Check my driving licence application status">DL Status</button>
+        <button class="chip-btn" type="button" data-prompt="मेरे लाइसेंस आवेदन की स्थिति बताओ">हिन्दी में पूछें</button>
+      </div>
+
+      <div id="chatFeed" class="chat-feed">
+        <div class="bubble assistant">
+          Namaste! Tell me or tap the microphone to pay road tax, settle a traffic challan, or check your driving licence status.
+        </div>
+      </div>
+
+      <!-- Live Agent Timeline -->
+      <div id="timelineCard" class="timeline-card hidden">
+        <div class="timeline-head">
+          <span id="timelineTitle">Agent is working...</span>
+          <button id="previewToggleBtn" class="preview-toggle" type="button">Show Portal View</button>
+        </div>
+        <ul id="timelineSteps" class="timeline-steps"></ul>
+        <img id="livePreviewImg" class="live-preview-img hidden" alt="Live portal preview">
+      </div>
+
+      <!-- Confirmation Card -->
+      <div id="confirmationCard" class="action-card hidden">
+        <h3 id="confirmHeading">Confirm Payment?</h3>
+        <ul id="confirmItems" class="action-items"></ul>
+        <p style="font-size:13px;color:#4b5e57;margin:0 0 10px 0;">
+          Say <strong>"Yes"</strong> or tap the green button below to complete payment.
+        </p>
+        <div class="btn-pair">
+          <button id="confirmBtn" class="btn-confirm" type="button">Confirm &amp; Pay</button>
+          <button id="cancelBtn" class="btn-cancel" type="button">Cancel</button>
+        </div>
+      </div>
+
+      <!-- Payment Result Card -->
+      <div id="resultCard" class="result-card hidden">
+        <h3 id="resultHeading" style="margin:0 0 6px 0;color:#14532d;">Payment Successful</h3>
+        <div id="resultMeta" style="font-size:15px;"></div>
+        <a id="downloadReceiptLink" class="btn-download" href="#" target="_blank" rel="noopener">Download Receipt (PDF)</a>
+      </div>
+
+      <!-- Composer -->
+      <div class="composer">
+        <div class="mic-row">
+          <button id="micBtn" class="mic-btn" type="button">
+            <span>🎤</span>
+            <span id="micLabel">Tap to Speak</span>
+          </button>
+        </div>
+        <form id="chatForm" class="input-row">
+          <input id="chatInput" class="chat-input" type="text" placeholder="Type e.g. Pay my road tax for OD02AB1234" autocomplete="off">
+          <button id="sendBtn" class="send-btn" type="submit">Send</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Audit Log Screen ("What I did for you") -->
+    <section id="tabAuditPanel" class="tab-panel">
+      <div class="audit-wrap">
+        <div class="verify-row">
+          <button id="verifyBtn" class="btn-verify" type="button">Verify integrity</button>
+          <a id="exportAuditLink" class="btn-export" href="/audit/export" target="_blank" rel="noopener">Export Bundle</a>
+        </div>
+
+        <div id="verifyBanner" class="verify-banner hidden"></div>
+
+        <ul id="auditList" class="audit-list">
+          <li class="audit-item">No activity recorded in this session yet.</li>
+        </ul>
+
+        <details class="dev-tamper-box">
+          <summary style="cursor:pointer;">Developer Tamper Demo Tools</summary>
+          <p style="margin:6px 0;">Simulates an unauthorized SQLite row edit in <code>agent.db</code> so you can verify ML-DSA-65 tamper detection.</p>
+          <button id="tamperBtn" class="dev-tamper-btn" type="button">Simulate Tamper in SQLite</button>
+        </details>
+      </div>
+    </section>
+  </div>
+
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

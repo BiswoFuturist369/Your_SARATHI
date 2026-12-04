@@ -1,0 +1,27 @@
+# Python & Virtualenv
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Secrets & Local Env
+.env
+.env.local
+
+# Databases, Private Keys & Runtime Artifacts
+*.db
+*.sqlite
+*.sqlite3
+portal/portal.db
+agent/agent.db
+agent/keys/*.key
+portal/generated_receipts/
+artifacts/
+
+# OS / Editor / Logs
+.DS_Store
+Thumbs.db
+*.log
+debug.log

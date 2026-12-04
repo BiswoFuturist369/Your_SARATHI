@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Citizen Login - Rajya Parivahan Sewa (Demo){% endblock %}
+
+{% block content %}
+<div class="portal-grid-single">
+  <aside class="sidebar-box">
+    <div class="box-header">Login Guidelines</div>
+    <div style="padding:10px;font-size:12px;">
+      <p style="margin-top:0;">Enter your Vehicle <strong>Regn No</strong> and last 5 characters of your <strong>Chassis Number</strong> as printed on your RC card.</p>
+      <p>After verifying the security CAPTCHA, an OTP will be dispatched (simulated as <strong>123456</strong> on the next screen).</p>
+      <p style="margin-bottom:0;color:#991b1b;"><strong>Note:</strong> Session expires automatically after 3 minutes of inactivity.</p>
+    </div>
+  </aside>
+
+  <section class="content-card">
+    <h2 class="section-bar">Step 1 of Login: Vehicle Owner Authentication</h2>
+    <div class="content-pad">
+      {% if error_msg %}
+        <div class="alert-error">{{ error_msg }}</div>
+      {% endif %}
+
+      <form method="post" action="{{ url_for('login') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <input type="hidden" name="captcha_id" value="{{ captcha_id }}">
+        <input type="hidden" name="next" value="{{ next_param }}">
+        <input type="hidden" name="flow_step" value="login_credentials">
+
+        <table class="legacy-form-table">
+          <tr>
+            <td class="field-label">
+              <label for="regn_no">Regn No</label><span class="req-star">*</span>
+            </td>
+            <td>
+              <input type="text" id="regn_no" name="regn_no" placeholder="e.g. OD02AB1234" required autocomplete="off">
+              <div style="font-size:11px;color:#555e68;margin-top:3px;">Enter without spaces or hyphens (uppercase).</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="field-label">
+              <label for="chassis_last5">Chassis No. (Last 5 Digits)</label><span class="req-star">*</span>
+            </td>
+            <td>
+              <input type="password" id="chassis_last5" name="chassis_last5" maxlength="5" placeholder="e.g. 54321" required autocomplete="off">
+            </td>
+          </tr>
+          <tr>
+            <td class="field-label">
+              <label for="captcha_text">Security CAPTCHA</label><span class="req-star">*</span>
+            </td>
+            <td>
+              <div class="captcha-wrap">
+                <img src="{{ url_for('captcha_image', captcha_id=captcha_id) }}" alt="Security CAPTCHA" class="captcha-img" width="190" height="58">
+                <a href="{{ url_for('login', next=next_param) }}" class="btn-secondary" style="font-size:11px;">Refresh CAPTCHA</a>
+              </div>
+              <div style="margin-top:8px;">
+                <input type="text" id="captcha_text" name="captcha_text" placeholder="Type characters above" required autocomplete="off">
+              </div>
+            </td>
+          </tr>
+        </table>
+
+        <div>
+          <button type="submit" class="btn-legacy">Proceed to OTP Verification</button>
+          <a href="{{ url_for('home') }}" class="btn-secondary">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </section>
+</div>
+{% endblock %}

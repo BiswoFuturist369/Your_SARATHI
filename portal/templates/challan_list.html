@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}Pay Traffic Challan - Rajya Parivahan Sewa (Demo){% endblock %}
+
+{% block content %}
+<div class="portal-grid-single">
+  <aside class="sidebar-box">
+    <div class="box-header">Challan Services</div>
+    <ul class="quick-links">
+      <li><a href="{{ url_for('dashboard') }}">Citizen Dashboard</a></li>
+      <li><a href="{{ url_for('tax_select_vehicle') }}">Pay Road Tax</a></li>
+      <li><a href="{{ url_for('application_status') }}">Application Status</a></li>
+    </ul>
+  </aside>
+
+  <section class="content-card">
+    <h2 class="section-bar">Traffic e-Challan Status &amp; Payment</h2>
+    <div class="content-pad">
+      {% if error_msg %}
+        <div class="alert-error">{{ error_msg }}</div>
+      {% endif %}
+
+      <form method="get" action="{{ url_for('challan_list') }}" style="margin-bottom:14px;">
+        <table class="legacy-form-table">
+          <tr>
+            <td class="field-label">
+              <label for="veh_reg_no">Regn No</label><span class="req-star">*</span>
+            </td>
+            <td>
+              <select id="veh_reg_no" name="veh_reg_no" onchange="this.form.submit()">
+                {% for v in owned_vehicles %}
+                  <option value="{{ v.reg_no }}" {% if v.reg_no == active_reg %}selected{% endif %}>
+                    {{ v.reg_no }} ({{ v.class }})
+                  </option>
+                {% endfor %}
+              </select>
+              <button type="submit" class="btn-secondary" style="margin-left:6px;">Load Challans</button>
+            </td>
+          </tr>
+        </table>
+      </form>
+
+      <form method="post" action="{{ url_for('challan_list') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <input type="hidden" name="veh_reg_no" value="{{ active_reg }}">
+        <input type="hidden" name="flow_step" value="challan_select">
+
+        <table class="legacy-table">
+          <thead>
+            <tr>
+              <th>Select</th>
+              <th>Challan ID</th>
+              <th>Vehicle Regn No</th>
+              <th>Offence Description</th>
+              <th>Date</th>
+              <th>Penalty (INR)</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for ch in challans %}
+            <tr>
+              <td>
+                {% if ch.status == 'PENDING' %}
+                  <input type="checkbox" name="challan_ids" value="{{ ch.id }}" checked>
+                {% else %}
+                  —
+                {% endif %}
+              </td>
+              <td><strong>{{ ch.id }}</strong></td>
+              <td>{{ ch.reg_no }}</td>
+              <td>{{ ch.offence }}</td>
+              <td>{{ ch.date }}</td>
+              <td><strong>Rs. {{ "%.2f"|format(ch.amount) }}</strong></td>
+              <td>
+                {% if ch.status == 'PAID' %}
+                  <span class="status-paid">PAID</span>
+                {% else %}
+                  <span class="status-unpaid">PENDING</span>
+                {% endif %}
+              </td>
+            </tr>
+            {% else %}
+            <tr>
+              <td colspan="7">No challans recorded for {{ active_reg }}.</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+
+        {% set has_pending = challans | selectattr('status', 'equalto', 'PENDING') | list | length > 0 %}
+        {% if has_pending %}
+          <button type="submit" class="btn-orange">Proceed to Declaration &amp; Pay</button>
+        {% endif %}
+        <a href="{{ url_for('dashboard') }}" class="btn-secondary">Back to Dashboard</a>
+      </form>
+    </div>
+  </section>
+</div>
+{% endblock %}

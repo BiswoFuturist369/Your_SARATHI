@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}Citizen Dashboard - Rajya Parivahan Sewa (Demo){% endblock %}
+
+{% block content %}
+<div class="portal-grid-single">
+  <aside class="sidebar-box">
+    <div class="box-header">Citizen Menu</div>
+    <ul class="quick-links">
+      <li><a href="{{ url_for('dashboard') }}">Dashboard Summary</a></li>
+      <li><a href="{{ url_for('tax_select_vehicle') }}">Pay Road Tax</a></li>
+      <li><a href="{{ url_for('challan_list') }}">Pay Traffic Challan</a></li>
+      <li><a href="{{ url_for('application_status') }}">Application Status</a></li>
+      <li><a href="{{ url_for('logout') }}">Logout Safely</a></li>
+    </ul>
+  </aside>
+
+  <section class="content-card">
+    <h2 class="section-bar">Welcome, {{ current_citizen_name }} — Citizen Dashboard</h2>
+    <div class="content-pad">
+      <div class="alert-info">
+        Primary Vehicle: <strong>{{ current_reg_no }}</strong> &nbsp;|&nbsp;
+        Pending Tax Items: <strong>{{ unpaid_tax_count }}</strong> &nbsp;|&nbsp;
+        Pending Challans: <strong>{{ pending_challan_count }}</strong>
+      </div>
+
+      <h3 class="section-bar">Your Registered Vehicles</h3>
+      <table class="legacy-table">
+        <thead>
+          <tr>
+            <th>Regn No</th>
+            <th>Vehicle Class</th>
+            <th>Fuel Type</th>
+            <th>Reg. Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for v in vehicles %}
+          <tr>
+            <td><strong>{{ v.reg_no }}</strong></td>
+            <td>{{ v.class }}</td>
+            <td>{{ v.fuel }}</td>
+            <td>{{ v.reg_date }}</td>
+            <td>
+              <a href="{{ url_for('tax_select_vehicle') }}" class="btn-legacy" style="font-size:11px;padding:3px 8px;">Pay Tax</a>
+              <a href="{{ url_for('challan_list', veh_reg_no=v.reg_no) }}" class="btn-orange" style="font-size:11px;padding:3px 8px;">View Challans</a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      <h3 class="section-bar">Recent Completed Payments &amp; Receipts</h3>
+      {% if recent_payments %}
+      <table class="legacy-table">
+        <thead>
+          <tr>
+            <th>Transaction ID</th>
+            <th>Vehicle</th>
+            <th>Category</th>
+            <th>Amount</th>
+            <th>Status</th>
+            <th>Receipt</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for p in recent_payments %}
+          <tr>
+            <td>{{ p.txn_id }}</td>
+            <td>{{ p.reg_no }}</td>
+            <td>{{ p.kind }}</td>
+            <td>Rs. {{ "%.2f"|format(p.amount) }}</td>
+            <td><span class="status-paid">{{ p.status }}</span></td>
+            <td>
+              <a href="{{ url_for('payment_success', txn_id=p.txn_id) }}">View</a> |
+              <a href="{{ url_for('download_receipt_pdf', txn_id=p.txn_id) }}">PDF</a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+        <p>No payments recorded yet.</p>
+      {% endif %}
+    </div>
+  </section>
+</div>
+{% endblock %}

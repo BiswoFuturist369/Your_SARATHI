@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Know Your Application Status - Rajya Parivahan Sewa (Demo){% endblock %}
+
+{% block content %}
+<div class="portal-grid-single">
+  <aside class="sidebar-box">
+    <div class="box-header">DL / LL Services</div>
+    <ul class="quick-links">
+      <li><a href="{{ url_for('application_status') }}">Application Status</a></li>
+      <li><a href="{{ url_for('licence_services') }}">DL Services Directory</a></li>
+      <li><a href="{{ url_for('login') }}">Citizen Login</a></li>
+      <li><a href="{{ url_for('home') }}">Portal Home</a></li>
+    </ul>
+  </aside>
+
+  <section class="content-card">
+    <h2 class="section-bar">Know Your Driving Licence / Learner's Application Status</h2>
+    <div class="content-pad">
+      {% if error_msg %}
+        <div class="alert-error">{{ error_msg }}</div>
+      {% endif %}
+
+      <form method="post" action="{{ url_for('application_status') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <input type="hidden" name="flow_step" value="app_status_lookup">
+
+        <table class="legacy-form-table">
+          <tr>
+            <td class="field-label">
+              <label for="app_no">Application Number</label><span class="req-star">*</span>
+            </td>
+            <td>
+              <input type="text" id="app_no" name="app_no" value="{{ app_no_val }}" placeholder="e.g. DLAPP20260001" required autocomplete="off">
+            </td>
+          </tr>
+          <tr>
+            <td class="field-label">
+              <label for="dob">Date of Birth</label><span class="req-star">*</span>
+            </td>
+            <td>
+              <input type="date" id="dob" name="dob" value="{{ dob_val }}" required>
+              <span style="font-size:11px;color:#555e68;margin-left:6px;">Format: YYYY-MM-DD</span>
+            </td>
+          </tr>
+        </table>
+
+        <button type="submit" class="btn-legacy">Submit &amp; Check Status</button>
+        <a href="{{ url_for('home') }}" class="btn-secondary">Reset</a>
+      </form>
+
+      {% if result %}
+      <h3 class="section-bar" style="margin-top:18px;">Application Status Details</h3>
+      <table class="legacy-table">
+        <tr>
+          <th>Application No.</th>
+          <td><strong>{{ result.app_no }}</strong></td>
+          <th>Applicant Name</th>
+          <td>{{ result.applicant_name }}</td>
+        </tr>
+        <tr>
+          <th>Application Type</th>
+          <td>{{ result.type }}</td>
+          <th>Mobile (Masked)</th>
+          <td>{{ result.phone_masked }}</td>
+        </tr>
+        <tr>
+          <th>Date of Birth</th>
+          <td>{{ result.dob }}</td>
+          <th>Last Updated</th>
+          <td>{{ result.last_updated }}</td>
+        </tr>
+        <tr>
+          <th>Current Status</th>
+          <td colspan="3">
+            <strong style="color:#1a3a6b;font-size:13.5px;">{{ result.status }}</strong>
+          </td>
+        </tr>
+      </table>
+      {% endif %}
+    </div>
+  </section>
+</div>
+{% endblock %}
