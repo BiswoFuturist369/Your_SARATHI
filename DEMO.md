@@ -3,7 +3,6 @@
 ## Before Stepping on Stage
 1. Reset demo databases cleanly:
    ```powershell
-   cd e:\EasyServiceforPeople
    .\scripts\reset_demo.ps1
    ```
 2. Start both servers with the browser visible (`-Headed`) so judges watch the agent drive the legacy portal in real time:
