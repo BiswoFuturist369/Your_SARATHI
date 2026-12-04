@@ -10,20 +10,13 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
-# Install system dependencies required by Pillow and Playwright Chromium
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    curl \
-    ca-certificates \
-    && rm -rf /var/lib/apt/lists/*
-
 COPY requirements.txt /app/requirements.txt
 RUN pip install --no-cache-dir --upgrade pip \
     && pip install --no-cache-dir -r /app/requirements.txt \
-    && python -m playwright install chromium --with-deps
+    && python -m playwright install chromium --only-shell --with-deps --no-progress
 
 COPY . /app
-RUN chmod +x /app/scripts/start_render.sh
 
 EXPOSE 8000
 
-CMD ["/app/scripts/start_render.sh"]
+CMD ["python", "scripts/start_render.py"]
