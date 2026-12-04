@@ -10,10 +10,16 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
+# libatomic1 is required by Playwright's bundled Node.js driver on python:3.12-slim
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libatomic1 \
+    ca-certificates
+
 COPY requirements.txt /app/requirements.txt
 RUN pip install --no-cache-dir --upgrade pip \
     && pip install --no-cache-dir -r /app/requirements.txt \
-    && python -m playwright install chromium --only-shell --with-deps --no-progress
+    && python -m playwright install chromium --only-shell --with-deps --no-progress \
+    && rm -rf /var/lib/apt/lists/*
 
 COPY . /app
 
